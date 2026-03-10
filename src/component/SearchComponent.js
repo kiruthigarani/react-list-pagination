@@ -17,11 +17,18 @@ const SearchByParam = () => {
     setfilteredRes(res);
   };
 
-  const clickHandler = () => {
-    const searchres = apiresponse.filter(e =>
+  const changeHandler = (e) => {
+
+    const value = e.target.value;
+    if(value.trim() === ''){
+    setfilteredRes(apiresponse);
+    }else{
+     const searchres = apiresponse.filter(e =>
       e.name.toLowerCase().includes(inputValue.toLowerCase())
     );
     setfilteredRes(searchres);
+    }
+   
     setCurrentPage(1);      // start at first page after search
   };
 
@@ -34,9 +41,9 @@ const SearchByParam = () => {
       <input
         type="text"
         value={inputValue}
-        onChange={e => setInputValue(e.target.value)}
+        onChange={changeHandler}
       />
-      <button onClick={clickHandler}>Search</button>
+    
 
       <table className="grid">
         { 
